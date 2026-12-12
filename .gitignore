@@ -1,0 +1,9 @@
+# Datos locales: nunca se publican.
+.env
+.generado/
+__pycache__/
+
+# La autoridad certificadora se genera en el primer arranque y contiene una
+# clave privada: ni la subas ni la instales en tu sistema.
+ca/*
+!ca/.gitkeep
