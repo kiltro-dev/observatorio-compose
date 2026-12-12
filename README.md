@@ -10,9 +10,11 @@
 ![Sin dependencias](https://img.shields.io/badge/Python-no%20hace%20falta-lightgrey)
 ![Uso](https://img.shields.io/badge/uso-solo%20local-red)
 
-[Inicio rápido](#inicio-rápido) · [Cómo funciona](#cómo-funciona) · [Configuración](#configuración) · [Ejemplo: Lucerna](#ejemplo-lucerna) · [Seguridad](#seguridad)
+[Inicio rápido](#inicio-rápido) · [Cómo funciona](#cómo-funciona) · [Configuración](#configuración) · [Ejemplo](#ejemplo-una-api-con-interfaz-web) · [Seguridad](#seguridad)
 
 <img src="docs/captura.png" alt="Interfaz web del observatorio mostrando una llamada a un modelo de lenguaje, con la clave oculta" width="860">
+
+<sub>Captura con una aplicación de ejemplo: una API que consulta a un modelo de lenguaje y su interfaz web.</sub>
 
 </div>
 
@@ -91,16 +93,17 @@ Todo sale de `.env` (copia de `.env.example`). Las variables llevan el prefijo `
 | `OBS_OCULTAR_CABECERAS` | No | `authorization`, `proxy-authorization`, `x-api-key`, `api-key`, `x-goog-api-key` | Cabeceras cuyo valor se muestra como `***`, separadas por comas. |
 | `OBS_OCULTAR_PARAMETROS` | No | `key`, `api_key`, `apikey`, `token`, `access_token` | Parámetros de la URL que se ocultan. |
 
-## Ejemplo: Lucerna
+## Ejemplo: una API con interfaz web
 
-[Lucerna](https://github.com/kiltro-dev/template-python) es la aplicación para la que se creó. Con ella clonada al lado de este repositorio:
+Una configuración completa para una aplicación con dos servicios: una API (`api`, puerto 8000) que consulta a un proveedor externo de IA y una interfaz web (`interfaz`) que le habla a la API por la variable `API_URL`. Con la aplicación clonada al lado de este repositorio:
 
 ```bash
-cp ejemplos/lucerna.env .env
+cp ejemplos/api-con-interfaz.env .env
+# edita OBS_APP_DIR para que apunte a la carpeta de tu aplicación
 ./observar.sh up
 ```
 
-Ahí la API de Lucerna llama a Gemini y su interfaz le habla a la API por `API_URL`. Las pruebas de extremo a extremo que se hicieron con un navegador real comprobaron que el observatorio ve la pregunta, el prompt y la respuesta del modelo, y que la clave nunca aparece en pantalla.
+Con una aplicación así se comprobó, con un navegador real, que el observatorio muestra la pregunta, el prompt y la respuesta del modelo, y que la clave nunca aparece en pantalla.
 
 Para otra aplicación, parte de `.env.example` y ajusta las tres variables obligatorias.
 
@@ -141,7 +144,7 @@ Para otra aplicación, parte de `.env.example` y ajusta las tres variables oblig
 observar.sh            punto de entrada: carga .env, genera el overlay y llama a Docker Compose
 addons/redactar.py     complemento de mitmproxy que oculta las credenciales
 pruebas/               pruebas del complemento, que corren dentro del contenedor
-ejemplos/lucerna.env   configuración de ejemplo
+ejemplos/api-con-interfaz.env   configuración de ejemplo
 .env.example           plantilla de configuración
 docs/captura.png       la captura de este README
 ca/                    autoridad certificadora local (generada, no se versiona)
